@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاعل الأمة - بناة الوطن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* تعريف خط اليمامة المرفق */
+        @font-face {
+            font-family: 'Alyamama';
+            src: url('Alyamama-VariableFont_wght.ttf') format('truetype');
+            font-weight: 100 900;
+            font-display: swap;
+        }
+        
+        body { 
+            font-family: 'Alyamama', sans-serif; 
+            background-color: #fcfdfd; 
+        }
+        
+        h1, h2, h3, button, select, input, .font-alyamama {
+            font-family: 'Alyamama', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+        
+        .nav-card { 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.15);
+            border-color: #10b981;
+        }
+        
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:active { transform: scale(0.98); }
+
+        /* تزيين الخلفية بنمط نقطي */
+        .bg-pattern {
+            background-image: radial-gradient(#10b981 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.05;
+        }
+
+        /* تحسين مظهر شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen text-slate-900 relative">
+    <div class="fixed inset-0 bg-pattern -z-10"></div>
+
+    <div id="app" class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- شاشة التحميل -->
+        <div id="loading-screen" class="flex flex-col items-center justify-center py-32">
+            <div class="relative w-16 h-16">
+                <div class="absolute inset-0 rounded-full border-4 border-emerald-100"></div>
+                <div class="absolute inset-0 rounded-full border-4 border-emerald-600 border-t-transparent animate-spin"></div>
+            </div>
+            <p class="mt-6 font-bold text-emerald-800 tracking-widest">جاري تحميل مشاعل الأمة...</p>
+        </div>
+
+        <!-- الصفحة الرئيسية للمشروع -->
+        <div id="main-hub" class="hidden fade-in space-y-16 pt-12">
+            <header class="text-center space-y-6">
+                <div class="inline-flex p-5 bg-white shadow-2xl rounded-full border border-emerald-50 mb-4 animate-bounce">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-emerald-600" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-900">مشاعل الأمة</h1>
+                <p class="text-2xl text-emerald-700 font-medium opacity-80">بناة الوطن المعمور</p>
+                <div class="flex justify-center">
+                    <span id="connection-badge" class="px-4 py-1.5 bg-white border border-slate-100 text-slate-400 rounded-full text-xs font-bold shadow-sm">جاري التحقق من السحابة...</span>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto px-4">
+                <!-- بطاقة كشف المستور -->
+                <div onclick="showScreen('home-screen')" class="nav-card bg-white p-10 rounded-[3rem] cursor-pointer relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -mr-16 -mt-16 transition-all group-hover:scale-110"></div>
+                    <div class="relative z-10 space-y-6">
+                        <div class="text-emerald-600 bg-emerald-100 w-16 h-16 flex items-center justify-center rounded-2xl shadow-inner">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold text-slate-800 mb-2">كشف المستور</h2>
+                            <p class="text-slate-500 text-lg leading-relaxed">بوابة التقييم الذاتي لبناء الوعي والتمكين الوطني.</p>
+                        </div>
+                        <div class="pt-4 flex items-center text-emerald-600 font-bold text-xl">
+                            <span>دخول القسم</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3 group-hover:mr-6 transition-all" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة الإدارة -->
+                <div onclick="askAdminPass()" class="nav-card bg-slate-900 p-10 rounded-[3rem] cursor-pointer relative overflow-hidden group">
+                    <div class="absolute bottom-0 left-0 w-32 h-32 bg-slate-800 rounded-tr-full -ml-16 -mb-16 opacity-50"></div>
+                    <div class="relative z-10 space-y-6">
+                        <div class="text-white bg-slate-700 w-16 h-16 flex items-center justify-center rounded-2xl">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-2">لوحة المشاعل</h2>
+                            <p class="text-slate-400 text-lg leading-relaxed">متابعة إحصائيات بناة الوطن والنتائج الجغرافية.</p>
+                        </div>
+                        <div class="pt-4 flex items-center text-emerald-400 font-bold text-xl">
+                            <span>إدارة المنصة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="text-center text-slate-400 font-medium pb-12">
+                مشروع مشاعل الأمة &copy; 2024 - نحو وطن معمور
+            </footer>
+        </div>
+
+        <!-- شاشة بداية الكتاب -->
+        <div id="home-screen" class="hidden fade-in flex flex-col items-center text-center space-y-10 py-12">
+            <button onclick="showScreen('main-hub')" class="self-start px-6 py-3 bg-white shadow-sm border border-slate-100 rounded-2xl text-slate-600 font-bold hover:bg-slate-50 transition-all flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="ml-2" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                العودة للرئيسية
+            </button>
+            
+            <div class="relative">
+                <div class="absolute -inset-4 bg-emerald-500/10 blur-3xl rounded-full"></div>
+                <div class="relative bg-white p-8 rounded-[2.5rem] shadow-2xl border border-emerald-50 text-emerald-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h1 class="text-4xl md:text-6xl font-bold text-slate-900 leading-tight">تقييم كتاب <br/><span class="text-emerald-600">كشف المستور</span></h1>
+                <p class="text-xl text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed">رحلة استكشافية لقياس مدى استيعابك لمفاهيم بناء الذات والوطن المعمور.</p>
+            </div>
+
+            <button onclick="showScreen('register-screen')" class="px-16 py-5 bg-emerald-600 text-white rounded-[2rem] font-bold text-2xl shadow-xl shadow-emerald-200 hover:bg-emerald-700 hover:-translate-y-1 transition-all">ابدأ الرحلة الآن</button>
+        </div>
+
+        <!-- شاشة التسجيل -->
+        <div id="register-screen" class="hidden fade-in max-w-lg mx-auto bg-white p-10 rounded-[3rem] shadow-2xl border border-slate-50">
+            <h2 class="text-3xl font-bold text-center mb-8 text-slate-800">بيانات القارئ</h2>
+            <div class="space-y-5">
+                <div class="space-y-2">
+                    <label class="block mr-4 text-sm font-bold text-slate-400">الاسم الثلاثي</label>
+                    <input type="text" id="reg-name" placeholder="أدخل اسمك الكريم" class="w-full p-5 bg-slate-50 border-2 border-transparent focus:border-emerald-500 focus:bg-white rounded-2xl outline-none font-bold text-center transition-all">
+                </div>
+                <div class="space-y-2">
+                    <label class="block mr-4 text-sm font-bold text-slate-400">البريد الإلكتروني</label>
+                    <input type="email" id="reg-email" placeholder="example@mail.com" class="w-full p-5 bg-slate-50 border-2 border-transparent focus:border-emerald-500 focus:bg-white rounded-2xl outline-none font-bold text-center transition-all">
+                </div>
+                <div class="space-y-2">
+                    <label class="block mr-4 text-sm font-bold text-slate-400">الولاية / المنطقة</label>
+                    <select id="reg-state" class="w-full p-5 bg-slate-50 border-2 border-transparent focus:border-emerald-500 focus:bg-white rounded-2xl outline-none font-bold cursor-pointer transition-all"></select>
+                </div>
+                
+                <div class="pt-6 space-y-4">
+                    <button onclick="startQuiz()" class="w-full bg-emerald-600 text-white py-5 rounded-2xl font-bold text-xl shadow-lg hover:bg-emerald-700 transition-all">تأكيد ودخول الاختبار</button>
+                    <button onclick="showScreen('home-screen')" class="w-full text-slate-400 font-bold py-2">رجوع</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة الأسئلة -->
+        <div id="quiz-screen" class="hidden fade-in max-w-3xl mx-auto space-y-8">
+            <div class="flex justify-between items-end">
+                <div class="space-y-2">
+                    <span id="q-counter" class="text-emerald-600 font-bold text-lg">السؤال 1 / 10</span>
+                    <h3 id="q-text" class="text-2xl md:text-3xl font-bold text-slate-800 leading-snug"></h3>
+                </div>
+                <span id="q-progress" class="text-slate-300 font-bold text-3xl">0%</span>
+            </div>
+            
+            <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden shadow-inner">
+                <div id="progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-emerald-600 transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <div id="options" class="grid gap-4 pt-4"></div>
+        </div>
+
+        <!-- لوحة التحكم الإدارية -->
+        <div id="admin-screen" class="hidden fade-in space-y-8 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 bg-white p-6 rounded-[2rem] shadow-sm">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-800">إحصائيات "بناء الوطن"</h2>
+                    <p class="text-slate-400 font-medium">رصد مباشر لتفاعل المشاعل عبر القطر الوطني</p>
+                </div>
+                <button onclick="showScreen('main-hub')" class="bg-slate-100 hover:bg-slate-200 px-8 py-3 rounded-2xl font-bold text-slate-600 transition-all">خروج من الإدارة</button>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-8 shadow-sm rounded-[2rem] border-b-4 border-emerald-500">
+                    <div class="text-slate-400 text-sm font-bold mb-2">إجمالي المشاعل</div>
+                    <div id="stat-total" class="text-5xl font-bold text-slate-900 tracking-tighter">0</div>
+                </div>
+                <div class="bg-white p-8 shadow-sm rounded-[2rem] border-b-4 border-blue-500">
+                    <div class="text-slate-400 text-sm font-bold mb-2">متوسط الاستيعاب</div>
+                    <div id="stat-avg" class="text-5xl font-bold text-slate-900 tracking-tighter">0%</div>
+                </div>
+                <div class="bg-white p-8 shadow-sm rounded-[2rem] border-b-4 border-amber-500">
+                    <div class="text-slate-400 text-sm font-bold mb-2">الولاية الأكثر تفاعلاً</div>
+                    <div id="stat-top-state" class="text-2xl font-bold text-slate-700 truncate">---</div>
+                </div>
+                <div class="bg-white p-8 shadow-sm rounded-[2rem] border-b-4 border-purple-500">
+                    <div class="text-slate-400 text-sm font-bold mb-2">أعلى نتيجة ولاية</div>
+                    <div id="stat-best-state" class="text-2xl font-bold text-slate-700 truncate">الجزائر</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border border-slate-50">
+                <div class="p-8 bg-slate-50/50 border-b border-slate-100 flex justify-between items-center">
+                    <span class="font-bold text-xl text-slate-700">سجل بناة الوطن</span>
+                    <span class="px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold uppercase">محدث الآن</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right">
+                        <thead>
+                            <tr class="text-slate-400 text-sm border-b border-slate-50">
+                                <th class="p-6 font-bold">المشعل</th>
+                                <th class="p-6 font-bold">الولاية</th>
+                                <th class="p-6 font-bold text-center">درجة الاستيعاب</th>
+                                <th class="p-6 font-bold text-left">تاريخ الانضمام</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-rows"></tbody>
+                    </table>
+                </div>
+                <div id="no-data" class="p-20 text-center text-slate-300 font-bold text-xl hidden">لا يوجد مشاركون مسجلون حالياً</div>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة النهائية -->
+        <div id="result-screen" class="hidden fade-in max-w-2xl mx-auto text-center py-12">
+            <div class="bg-white p-12 rounded-[4rem] shadow-2xl border border-emerald-50 relative overflow-hidden">
+                <div class="absolute inset-x-0 top-0 h-2 bg-gradient-to-l from-emerald-400 to-emerald-600"></div>
+                
+                <h2 class="text-2xl font-bold mb-6 text-slate-400">مستوى استيعابك النهائي</h2>
+                <div id="final-pct" class="text-9xl font-bold text-emerald-600 mb-8 tracking-tighter">0%</div>
+                
+                <div class="max-w-md mx-auto space-y-6">
+                    <p id="final-msg" class="text-2xl font-bold text-slate-700 leading-relaxed"></p>
+                    <div class="pt-8 flex flex-col gap-4">
+                        <button onclick="showScreen('main-hub')" class="w-full bg-slate-900 text-white py-5 rounded-[1.5rem] font-bold text-xl shadow-xl hover:bg-black transition-all">العودة للرئيسية</button>
+                        <p class="text-slate-400 text-sm font-medium">شكراً لمساهمتك في بناء الوطن المعمور</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        let db = null;
+        let auth = null;
+        let isCloudActive = false;
+        let currentQ = 0;
+        let score = 0;
+        let userData = {};
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mashael-alyamama-v1';
+
+        const states = ["01-أدرار", "02-الشلف", "03-الأغواط", "04-أم البواقي", "05-باتنة", "06-بجاية", "07-بسكرة", "08-بشار", "09-البليدة", "10-البويرة", "11-تمنراست", "12-تبسة", "13-تلمسان", "14-تيارت", "15-تيزي وزو", "16-الجزائر", "17-الجلفة", "18-جيجل", "19-سطيف", "20-سعيدة", "21-سكيكدة", "22-سيدي بلعباس", "23-عنابة", "24-قالمة", "25-قسنطينة", "26-المدية", "27-مستغانم", "28-المسيلة", "29-معسكر", "30-ورقلة", "31-وهران", "32-البيض", "33-إليزي", "34-برج بوعريريج", "35-بومرداس", "36-الطارف", "37-تندوف", "38-تيسمسيلت", "39-الوادي", "40-خنشلة", "41-سوق أهراس", "42-تيبازة", "43-ميلة", "44-عين الدفلى", "45-النعامة", "46-عين تموشنت", "47-غرداية", "48-غليزان"];
+        const sSelect = document.getElementById('reg-state');
+        states.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sSelect.appendChild(o); });
+
+        const QUESTIONS = [
+            { q: "ما هو المنطلق الأساسي لرحلة كشف المستور؟", o: ["تغيير النفس كبوابة لتغيير الواقع", "البحث عن حلول سياسية آنية", "إلقاء اللوم على الظروف الخارجية"], c: 0 },
+            { q: "ماذا يقصد المؤلف بمفهوم 'كشف المستور' في سياق بناء الوطن؟", o: ["البحث عن الكنوز المادية", "تعرية الأوهام والترسبات النفسية المعيقة", "فضح العيوب التقنية في المشاريع"], c: 1 },
+            { q: "ما هو الدور الذي يلعبه 'الألم' حسب رؤية الكتاب؟", o: ["دافع للاستسلام واليأس", "مجرد شعور عابر لا علاقة له بالإصلاح", "منبه ووقود للتغيير والبحث عن الجذور"], c: 2 },
+            { q: "ما الفرق الجوهري بين 'الوعي' و 'الفعل' في الكتاب؟", o: ["الوعي إدراك نظري، والفعل ممارسة للمسؤولية", "لا يوجد فرق بينهما", "الفعل يسبق الوعي دائماً"], c: 0 },
+            { q: "لماذا ركز الكتاب على 'كشف الهوية'؟", o: ["لأنها ترف فكري", "لأنها الحصن ضد آليات التشويه والضياع", "للمقارنة مع هويات الأمم الأخرى"], c: 1 },
+            { q: "ما المقصود بـ 'كشف التركة' في القسم الرابع؟", o: ["توزيع الميراث المالي", "تحليل الإرث الثقافي والآثار النفسية للتراجع", "حصر الممتلكات العامة للدولة"], c: 1 },
+            { q: "ما هي الأمانة العظمى التي يشير إليها المؤلف؟", o: ["العبادات الفردية فقط", "واجب الاستخلاف وبناء الوطن المعمور", "الحفاظ على الأسرار الشخصية"], c: 1 },
+            { q: "من هو 'المشارك المتكامل' في الكتاب؟", o: ["من يكتفي بقراءة الكتاب", "من يحول المعرفة لخطط عمل واقعية", "من ينتقد الكتاب فقط"], c: 1 },
+            { q: "ما هي 'التوبة الإصلاحية' كما وردت في الكتاب؟", o: ["الندم مع إصلاح الأثر في المجتمع والبناء", "الاعتزال التام للمجتمع", "القول دون تغيير في السلوك"], c: 0 },
+            { q: "ما النتيجة النهائية المرجوة من القارئ؟", o: ["أن يصبح 'مشعلاً' يضيء درب التغيير", "حفظ أسماء الفصول والتواريخ", "انتظار حلول سحرية خارجية"], c: 0 }
+        ];
+
+        async function initSystem() {
+            const timeout = setTimeout(() => {
+                if (!isCloudActive) {
+                    document.getElementById('loading-screen').classList.add('hidden');
+                    showScreen('main-hub');
+                }
+            }, 4000);
+
+            try {
+                if (typeof __firebase_config !== 'undefined') {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (u) => {
+                        if (u) {
+                            isCloudActive = true;
+                            clearTimeout(timeout);
+                            document.getElementById('loading-screen').classList.add('hidden');
+                            showScreen('main-hub');
+                            const badge = document.getElementById('connection-badge');
+                            badge.textContent = "سحابة مشاعل الأمة متصلة";
+                            badge.classList.replace('text-slate-400', 'text-emerald-600');
+                        }
+                    });
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        window.showScreen = (id) => {
+            document.querySelectorAll('#app > div').forEach(d => {
+                if(d.id !== 'loading-screen') d.classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+            if(id === 'admin-screen') loadAdminData();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.askAdminPass = () => {
+            const p = prompt("أدخل كود الإدارة الخاص بمشاعل الأمة:");
+            if(p === "2026") showScreen('admin-screen');
+            else if(p !== null) alert("الكود غير صحيح");
+        };
+
+        window.startQuiz = () => {
+            const n = document.getElementById('reg-name').value.trim();
+            const e = document.getElementById('reg-email').value.trim().toLowerCase();
+            if(!n || !e) return alert("يرجى إكمال البيانات للانضمام للمشاعل");
+            
+            userData = { 
+                name: n, 
+                email: e, 
+                state: document.getElementById('reg-state').value, 
+                timestamp: new Date().toISOString() 
+            };
+            
+            currentQ = 0; score = 0;
+            showScreen('quiz-screen');
+            loadQ();
+        };
+
+        function loadQ() {
+            const q = QUESTIONS[currentQ];
+            const prog = Math.round((currentQ / QUESTIONS.length) * 100);
+            
+            document.getElementById('q-text').textContent = q.q;
+            document.getElementById('q-counter').textContent = `السؤال ${currentQ + 1} / ${QUESTIONS.length}`;
+            document.getElementById('q-progress').textContent = `${prog}%`;
+            document.getElementById('progress-bar').style.width = `${prog}%`;
+            
+            const optCont = document.getElementById('options');
+            optCont.innerHTML = '';
+            
+            q.o.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.className = "option-btn group p-6 text-right rounded-[1.5rem] bg-white border-2 border-slate-50 font-bold text-lg hover:border-emerald-500 hover:shadow-lg transition-all flex items-center justify-between";
+                b.innerHTML = `
+                    <span>${opt}</span>
+                    <div class="w-6 h-6 rounded-full border-2 border-slate-100 group-hover:border-emerald-500 transition-all"></div>
+                `;
+                b.onclick = () => {
+                    if(i === q.c) score++;
+                    currentQ++;
+                    if(currentQ < QUESTIONS.length) loadQ(); else finish();
+                };
+                optCont.appendChild(b);
+            });
+        }
+
+        async function finish() {
+            const pct = Math.round((score / QUESTIONS.length) * 100);
+            userData.score = pct;
+            
+            if(isCloudActive && auth.currentUser) {
+                try {
+                    const safeEmail = userData.email.replace(/[^a-zA-Z0-9]/g, '_');
+                    const userDoc = doc(db, 'artifacts', appId, 'public', 'data', 'mashael_members', safeEmail);
+                    await setDoc(userDoc, userData);
+                } catch(e) { saveLocal(userData); }
+            } else { saveLocal(userData); }
+
+            showScreen('result-screen');
+            document.getElementById('final-pct').textContent = `${pct}%`;
+            
+            const msg = document.getElementById('final-msg');
+            if(pct >= 80) msg.textContent = "أداء استثنائي! رؤيتك لبناء الوطن عميقة جداً، أنت الآن أحد مشاعل التغيير الحقيقيين.";
+            else if(pct >= 50) msg.textContent = "نتيجة طيبة. لديك أساس قوي في مفاهيم كشف المستور، وندعوك لمواصلة تعميق فهمك لبناء الوطن.";
+            else msg.textContent = "البداية دائماً صعبة. ننصحك بإعادة قراءة الكتاب بتركيز أكبر على مفاهيم 'الوعي والتمكين' والعودة للاختبار لاحقاً.";
+        }
+
+        function saveLocal(d) {
+            let list = JSON.parse(localStorage.getItem('mashael_local') || '{}');
+            list[d.email] = d;
+            localStorage.setItem('mashael_local', JSON.stringify(list));
+        }
+
+        function loadAdminData() {
+            if(isCloudActive && auth.currentUser) {
+                const col = collection(db, 'artifacts', appId, 'public', 'data', 'mashael_members');
+                onSnapshot(col, (snap) => {
+                    let results = [];
+                    snap.forEach(doc => results.push(doc.data()));
+                    processStats(results);
+                }, (err) => console.error(err));
+            } else {
+                const localData = JSON.parse(localStorage.getItem('mashael_local') || '{}');
+                processStats(Object.values(localData));
+            }
+        }
+
+        function processStats(data) {
+            const tbody = document.getElementById('admin-rows');
+            const noData = document.getElementById('no-data');
+            if(!data || data.length === 0) { noData.classList.remove('hidden'); return; }
+            noData.classList.add('hidden');
+
+            const uniqueSubmissions = {};
+            data.forEach(s => {
+                if(!uniqueSubmissions[s.email] || new Date(s.timestamp) > new Date(uniqueSubmissions[s.email].timestamp)) {
+                    uniqueSubmissions[s.email] = s;
+                }
+            });
+            const finalData = Object.values(uniqueSubmissions);
+
+            document.getElementById('stat-total').textContent = finalData.length;
+            const avg = Math.round(finalData.reduce((a,b)=>a+(b.score||0),0)/finalData.length);
+            document.getElementById('stat-avg').textContent = `${avg}%`;
+
+            const stateCounts = {};
+            finalData.forEach(item => { stateCounts[item.state] = (stateCounts[item.state] || 0) + 1; });
+            const topState = Object.keys(stateCounts).reduce((a, b) => stateCounts[a] > stateCounts[b] ? a : b, "---");
+            document.getElementById('stat-top-state').textContent = topState;
+
+            tbody.innerHTML = finalData.sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp)).map(s => `
+                <tr class="border-b border-slate-50 hover:bg-slate-50 transition-colors">
+                    <td class="p-6">
+                        <div class="font-bold text-slate-800">${s.name}</div>
+                        <div class="text-xs text-slate-400">${s.email}</div>
+                    </td>
+                    <td class="p-6 text-slate-500 font-bold">${s.state}</td>
+                    <td class="p-6 text-center">
+                        <span class="px-4 py-1.5 rounded-full font-bold ${s.score >= 70 ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-600'}">
+                            ${s.score}%
+                        </span>
+                    </td>
+                    <td class="p-6 text-left text-slate-400 text-xs">${new Date(s.timestamp).toLocaleDateString('ar-DZ')}</td>
+                </tr>
+            `).join('');
+        }
+
+        initSystem();
+    </script>
+</body>
+</html>
